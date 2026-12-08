@@ -1,7 +1,7 @@
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
+from app.routers.simulate import router as simulate_router
 from app.config import settings
 from app.routers import geometry, simulation
 
@@ -49,3 +49,9 @@ def health_check():
         "message": "TwinGrid backend is running",
         "service": "FastAPI",
     }
+
+app.include_router(
+    simulate_router,
+    prefix="/api",
+    tags=["Simulation"]
+)
