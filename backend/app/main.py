@@ -2,30 +2,37 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routes.simulation import router as simulation_router
-
 app = FastAPI(
     title="TwinGrid API",
     description="AI-Assisted EV Battery Digital Twin",
-    version="1.0.0"
+    version="0.1.0",
 )
 
+# Allow the React frontend to communicate with FastAPI.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
-    allow_headers=["*"]
+    allow_headers=["*"],
 )
+
 
 @app.get("/")
-def home():
+def root():
     return {
-        "message": "TwinGrid Backend Running"
+        "message": "Welcome to TwinGrid API",
+        "status": "running",
     }
 
-app.include_router(
-    simulation_router,
-    prefix="/api",
-    tags=["Simulation"]
-)
+
+@app.get("/api/health")
+def health_check():
+    return {
+        "status": "ok",
+        "message": "TwinGrid backend is running",
+        "service": "FastAPI",
+    }

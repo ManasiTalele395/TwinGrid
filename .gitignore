@@ -1,28 +1,37 @@
 
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
-
 # Python
 __pycache__/
 *.py[cod]
+*.pyo
 venv/
 .venv/
+.env
+*.db
+*.sqlite
+*.sqlite3
+
+# Python testing
 .pytest_cache/
+.coverage
+htmlcov/
 
 # Node
 node_modules/
 dist/
-build/
+.vite/
+
+# Environment
+.DS_Store
+.env.local
+.env.*.local
 
 # IDE
-.vscode/
 .idea/
-
-# Operating system
-.DS_Store
-Thumbs.db
+.vscode/*
+!.vscode/extensions.json
 
 # Logs
 *.log
+
+# OS
+Thumbs.db
